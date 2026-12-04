@@ -206,3 +206,81 @@ div.paragraph ol, div.paragraph ol li { list-style: decimal outside !important; 
 #lightbox-prev { left: 8px; }
 #lightbox-next { right: 8px; }
 #lightbox-count { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 13px; }
+
+/* ============================================================
+   Responsive layer (added 2026-12-04).
+   Every rule below lives inside a media query, so viewports
+   wider than 980px render exactly as they always have.
+   Per-page header photos keep their Weebly sizing intent from
+   each page's own <style> block (those !important rules still
+   win); this layer only fixes the band geometry around them.
+   ============================================================ */
+
+@media (max-width: 980px) {
+
+  /* --- Fluid shell: drop the fixed 960px widths --- */
+  #header-wrap, #banner-wrap, #nav-wrap, #main-wrap, #footer-wrap, #total-wrapper { min-width: 0; }
+  .container { width: 100%; max-width: 960px; box-sizing: border-box; padding-left: 18px; padding-right: 18px; }
+  #main-wrap .container { padding-top: 34px; padding-bottom: 34px; }
+  html, body { overflow-x: hidden; }
+
+  /* --- Header band: shorter, photo still fills it --- */
+  .top-background { min-width: 0; height: 380px; background-attachment: scroll; background-size: cover; }
+  .header-align-outer { height: 380px; padding-bottom: 0; }
+  #logo, #logo a { font-size: 30px; letter-spacing: 2px; line-height: 1.3; }
+  #logo, #nav-wrap .nav-container a { text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
+
+  /* --- Nav: centered, wrapping, ~44px tap targets --- */
+  #nav-wrap .nav-container { float: none; left: 0; margin-top: 16px; text-align: center; }
+  #nav-wrap .nav-container ul { left: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 0 4px; }
+  #nav-wrap .nav-container li { float: none; }
+  #nav-wrap .nav-container a { float: none; display: inline-block; margin: 2px 3px; padding: 11px 10px; font-size: 15px; line-height: 22px; white-space: normal; }
+  #nav-wrap .nav-container li#active a { padding: 11px 10px; }
+  #nav-wrap .nav-container a:hover { padding: 11px 10px; }
+
+  /* --- Home banner: keep the 960x300 proportions at any width --- */
+  #banner-wrap { padding: 20px 0; }
+  .tall-header-page .wsite-header { width: 100%; height: 0; padding-bottom: 31.25%; background-size: cover; }
+
+  /* --- Content: stack the two-column layouts into one column --- */
+  .wsite-multicol-table-wrap { margin: 0 !important; }
+  .wsite-multicol-table, .wsite-multicol-tbody, .wsite-multicol-tr { display: block; }
+  .wsite-multicol-col { display: block; width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; margin-bottom: 12px !important; }
+
+  /* --- Images and text stay readable, nothing overflows --- */
+  #wsite-content img:not(.galleryImage) { max-width: 100% !important; height: auto !important; }
+  #wsite-content table { max-width: 100%; }
+  p, div.paragraph { font-size: 15px; }
+  blockquote { font-size: 15px; }
+  h2 { font-size: 19px; }
+  font[size="7"] { font-size: 30px; }
+
+  /* --- Media page: the one raw (non-container) YouTube embed goes fluid.
+         The other embeds already use .wsite-youtube-container (16:9 fluid). --- */
+  .wsite-youtube > div > iframe { width: 100% !important; max-width: 400px; height: auto !important; aspect-ratio: 400 / 330; }
+
+  /* --- Photos page: gallery drops from 4 columns to 3 --- */
+  .imageGallery > div { width: 33.3% !important; }
+
+  /* --- Resume page: PDF viewer goes full width, comfortably tall --- */
+  .wsite-scribd > div:first-child { height: 70vh !important; min-height: 360px; }
+  .wsite-scribd embed { width: 100% !important; height: 100% !important; }
+
+  /* --- Lightbox: roomier touch targets --- */
+  #lightbox-prev, #lightbox-next { padding: 18px 22px; font-size: 40px; }
+  #lightbox-close { font-size: 38px; padding: 6px 10px; }
+}
+
+@media (max-width: 640px) {
+
+  /* --- Phones: shorter band, smaller title, 2-column gallery --- */
+  .top-background { height: 340px; }
+  .header-align-outer { height: 340px; }
+  #logo, #logo a { font-size: 25px; letter-spacing: 1.5px; }
+  #nav-wrap .nav-container a { font-size: 14px; padding: 10px 8px; }
+  #nav-wrap .nav-container li#active a { padding: 10px 8px; }
+  #nav-wrap .nav-container a:hover { padding: 10px 8px; }
+  #main-wrap .container { padding-top: 26px; padding-bottom: 26px; }
+  .imageGallery > div { width: 49.9% !important; }
+  .wsite-scribd > div:first-child { height: 62vh !important; min-height: 320px; }
+}
