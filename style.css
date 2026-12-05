@@ -224,35 +224,39 @@ div.paragraph ol, div.paragraph ol li { list-style: decimal outside !important; 
   #main-wrap .container { padding: 22px 18px 30px; }
   html, body { overflow-x: hidden; }
 
-  /* --- Header band: height hugs its contents (title + nav) instead of a
-         fixed tall band with dead space, restoring Weebly's proportions.
-         The empty #header-wrap strip is hidden and the nav wrap joins the
-         normal flow, so the band wraps the title/nav block exactly. --- */
+  /* --- Header band: a proportional scale-down of the desktop band.
+         On the webpage the band is 500px tall against the 960px layout
+         (52.083vw), capped at the desktop 500px, and the title/nav block
+         is vertically centered inside it. That centering is restored
+         here by stretching #nav-wrap over the whole band so the theme's
+         table-cell alignment works as it does on desktop. Each page's
+         own photo rule (contain/cover, position and color from its
+         <style> block) governs the photo inside the band, so the photo
+         fills the band exactly as it does on the webpage. The empty
+         #header-wrap strip stays hidden; it carries no text and the
+         desktop composition does not depend on it. --- */
   #header-wrap { display: none; }
-  #nav-wrap { position: static; }
-  .top-background { min-width: 0; height: auto; background-attachment: scroll; background-size: cover; }
-  .header-align-outer { height: auto; padding-top: 14vw; padding-bottom: 20px; }
+  #nav-wrap { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+  .top-background { min-width: 0; height: min(52.083vw, 500px); background-attachment: scroll; background-size: cover; }
+  .header-align-outer { height: 100%; padding-top: 0; padding-bottom: min(1.563vw, 15px); }
 
-  /* --- Contain-photo pages: pin the photo to the top of the band and
-         start the title below the subject's face, restoring the desktop
-         relationship (her face sits in the photo's top stretch, the title
-         clears beneath it). Performances: her face ends ~37% down a photo
-         that renders 0.478 x viewport-width tall, so title glyphs must
-         start at ~17vw. Photos: the headshot's face ends ~55% down a
-         photo 0.424 x viewport-width tall, so it needs ~24vw. --- */
-  body.wsite-page-performances-reviews .top-background.wsite-background.wsite-custom-background { background-position: left top !important; }
-  body.wsite-page-photos .top-background.wsite-background.wsite-custom-background { background-position: 50% top !important; }
-  body.wsite-page-photos .header-align-outer { padding-top: 24vw; }
-  #logo, #logo a { font-size: 30px; letter-spacing: 2px; line-height: 1.3; }
+  /* --- Title: scales with the band (50px at the 960px reference,
+         5.208vw), floored at 16px so it stays legible on the
+         narrowest phones. --- */
+  #logo, #logo a { font-size: clamp(16px, 5.208vw, 50px); letter-spacing: clamp(1px, 0.521vw, 5px); line-height: 1.3; }
   #logo, #nav-wrap .nav-container a { text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
 
-  /* --- Nav: centered, wrapping, ~44px tap targets --- */
-  #nav-wrap .nav-container { float: none; left: 0; margin-top: 16px; text-align: center; }
-  #nav-wrap .nav-container ul { left: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 0 4px; }
+  /* --- Nav: one centered row beneath the title, as on the webpage,
+         with type and spacing scaled in vw (18px type, 10px/15px
+         margins at the 960px reference). The five items fit one row
+         at every width in this range; phones (<=640px) switch to the
+         grouped rows in the next block. --- */
+  #nav-wrap .nav-container { float: none; left: 0; margin-top: min(1.042vw, 10px); text-align: center; }
+  #nav-wrap .nav-container ul { left: 0; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; padding: 0 4px; }
   #nav-wrap .nav-container li { float: none; }
-  #nav-wrap .nav-container a { float: none; display: inline-block; margin: 2px 3px; padding: 11px 10px; font-size: 15px; line-height: 22px; white-space: normal; }
-  #nav-wrap .nav-container li#active a { padding: 11px 10px; }
-  #nav-wrap .nav-container a:hover { padding: 11px 10px; }
+  #nav-wrap .nav-container a { float: none; display: inline-block; margin: min(1.042vw, 10px) min(1.563vw, 15px); padding: 1px 2px; font-size: clamp(11px, 1.875vw, 18px); line-height: 1.4; white-space: nowrap; }
+  #nav-wrap .nav-container li#active a { padding: 1px 2px; }
+  #nav-wrap .nav-container a:hover { padding: 1px 2px; }
 
   /* --- Home banner: keep the 960x300 proportions at any width --- */
   #banner-wrap { padding: 20px 0; }
@@ -289,18 +293,27 @@ div.paragraph ol, div.paragraph ol li { list-style: decimal outside !important; 
 
 @media (max-width: 640px) {
 
-  /* --- Phones: smaller title, tighter band, 2-column gallery --- */
-  .header-align-outer { padding-top: 17vw; padding-bottom: 16px; }
-  #logo, #logo a { font-size: 25px; letter-spacing: 1.5px; }
-  #nav-wrap .nav-container a { font-size: 14px; padding: 10px 8px; }
-  #nav-wrap .nav-container li#active a { padding: 10px 8px; }
-  #nav-wrap .nav-container a:hover { padding: 10px 8px; }
+  /* --- Phones: the proportional band gets a 192px floor so the title
+         plus the grouped nav rows fit inside it at the narrowest
+         widths (below ~369px wide the pure 52.083vw height would be
+         shorter than the text block itself). Above that width the
+         floor never engages and the band is purely proportional. --- */
+  .top-background { min-height: 192px; }
 
   /* --- Nav rows, as Chelsea asked: Home + Résumé on the first line,
          Performances & Reviews on its own line (it is long), then
-         Media + Photos together. The full-width third item forces
-         exactly those breaks; its link stays centered and the active
-         underline hugs just the link text. --- */
+         Media + Photos together. A single proportional row cannot work
+         at phone widths: the five items span ~660px at desktop type
+         size, and even at the 11px readability floor they would
+         overflow a 360px screen, so the approved grouping stays. The
+         full-width third item forces exactly those breaks; its link
+         stays centered and the active underline hugs just the link
+         text. --- */
+  #nav-wrap .nav-container ul { flex-wrap: wrap; }
+  #nav-wrap .nav-container { margin-top: 6px; }
+  #nav-wrap .nav-container a { font-size: 13px; line-height: 20px; padding: 9px 10px; margin: 2px 4px; }
+  #nav-wrap .nav-container li#active a { padding: 9px 10px; }
+  #nav-wrap .nav-container a:hover { padding: 9px 10px; }
   #nav-wrap .nav-container li:nth-child(3) { flex-basis: 100%; text-align: center; }
   #main-wrap .container { padding-top: 20px; padding-bottom: 30px; }
   .imageGallery > div { width: 49.9% !important; }
